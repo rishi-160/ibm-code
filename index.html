@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tip Calculator</title>
+   <style>
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f6f8;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 15px;
+    }
+
+    .calculator {
+        background: #fff;
+        padding: 25px;
+        width: 100%;
+        max-width: 400px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    label {
+        display: block;
+        margin-top: 15px;
+        font-weight: bold;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 12px;
+        margin-top: 5px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        font-size: 16px;
+    }
+
+    .result {
+        margin-top: 20px;
+        background: #f0f8ff;
+        padding: 15px;
+        border-radius: 5px;
+    }
+
+    .result p {
+        margin: 8px 0;
+        font-size: 18px;
+    }
+
+    .result span {
+        font-weight: bold;
+    }
+
+    /* 📱 Mobile (small screens) */
+    @media (max-width: 480px) {
+        .calculator {
+            padding: 20px;
+        }
+
+        .result p {
+            font-size: 16px;
+        }
+    }
+
+    /* 📱 Tablet */
+    @media (min-width: 481px) and (max-width: 768px) {
+        .calculator {
+            max-width: 500px;
+        }
+    }
+
+    /* 💻 Laptop & Desktop */
+    @media (min-width: 769px) {
+        .calculator {
+            max-width: 420px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="calculator">
+    <h2>Tip Calculator</h2>
+
+    <label for="bill">Bill Amount (₹)</label>
+    <input type="number" id="bill" placeholder="Enter bill amount">
+
+    <label for="tip">Tip Percentage</label>
+    <select id="tip">
+        <option value="5">5%</option>
+        <option value="10">10%</option>
+        <option value="15" selected>15%</option>
+        <option value="20">20%</option>
+        <option value="25">25%</option>
+    </select>
+
+    <div class="result">
+        <p>Tip Amount: ₹ <span id="tipAmount">0.00</span></p>
+        <p>Total Bill: ₹ <span id="totalAmount">0.00</span></p>
+    </div>
+</div>
+
+<script>
+    const billInput = document.getElementById("bill");
+    const tipSelect = document.getElementById("tip");
+    const tipAmountText = document.getElementById("tipAmount");
+    const totalAmountText = document.getElementById("totalAmount");
+
+    function calculateTip() {
+        const bill = parseFloat(billInput.value) || 0;
+        const tipPercent = parseFloat(tipSelect.value);
+
+        const tipAmount = (bill * tipPercent) / 100;
+        const totalAmount = bill + tipAmount;
+
+        tipAmountText.textContent = tipAmount.toFixed(2);
+        totalAmountText.textContent = totalAmount.toFixed(2);
+    }
+
+    billInput.addEventListener("input", calculateTip);
+    tipSelect.addEventListener("change", calculateTip);
+</script>
+
+</body>
+</html>
